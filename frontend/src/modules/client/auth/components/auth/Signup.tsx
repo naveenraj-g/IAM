@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import {
   Card,
@@ -6,41 +6,41 @@ import {
   CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle
-} from "@/components/ui/card"
-import { Controller, useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
+  CardTitle,
+} from "@/components/ui/card";
+import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import {
   SignupFormSchema,
-  TSignupFormSchema
-} from "@/modules/entities/schemas/auth"
+  TSignupFormSchema,
+} from "@/modules/entities/schemas/auth";
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldGroup,
-  FieldLabel
-} from "@/components/ui/field"
-import { Form } from "@/components/ui/form"
-import { Input } from "@/components/ui/input"
-import { useState } from "react"
+  FieldLabel,
+} from "@/components/ui/field";
+import { Form } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { useState } from "react";
 import {
   InputGroup,
   InputGroupAddon,
-  InputGroupInput
-} from "@/components/ui/input-group"
-import { Eye, EyeOff, Loader2, Mail } from "lucide-react"
-import { Button, buttonVariants } from "@/components/ui/button"
-import { toast } from "sonner"
-import OauthButton from "./OauthButton"
-import Link from "next/link"
-import AuthSeparator from "./AuthSeparator"
-import { Checkbox } from "@/components/ui/checkbox"
-import { cn } from "@/lib/utils"
-import { authClient } from "../../auth-client"
+  InputGroupInput,
+} from "@/components/ui/input-group";
+import { Eye, EyeOff, Loader2, Mail } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { toast } from "sonner";
+import OauthButton from "./OauthButton";
+import Link from "next/link";
+import AuthSeparator from "./AuthSeparator";
+import { Checkbox } from "@/components/ui/checkbox";
+import { cn } from "@/lib/utils";
+import { authClient } from "../../auth-client";
 
 function Signup() {
-  const [isPasswordVisible, setIsPasswordVisible] = useState(false)
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
   const form = useForm<TSignupFormSchema>({
     resolver: zodResolver(SignupFormSchema),
@@ -48,13 +48,13 @@ function Signup() {
       name: "",
       email: "",
       password: "",
-      rememberMe: true
-    }
-  })
-  const { isSubmitting } = form.formState
+      rememberMe: true,
+    },
+  });
+  const { isSubmitting } = form.formState;
 
   function handlePasswordVisibility() {
-    setIsPasswordVisible(prev => !prev)
+    setIsPasswordVisible((prev) => !prev);
   }
 
   async function handleSignup(values: TSignupFormSchema) {
@@ -62,32 +62,33 @@ function Signup() {
       method: "POST",
       credentials: "include",
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
       },
       body: JSON.stringify({
         name: values.name,
         email: values.email,
-        password: values.password
-      })
-    })
+        password: values.password,
+      }),
+    });
 
-    const data = await res.json()
+    const data = await res.json();
 
     console.log(data);
 
     if (!res.ok) {
-      toast.error(data.message ?? "Sign up failed")
-      return
+      toast.error(data.message ?? "Sign up failed");
+      return;
     }
 
     // redirect browser after successful login
-    const params = window.location.search
-    window.location.href = `/auth/consent${params}`
+    const hostUrl = process.env.NEXT_PUBLIC_BETTER_AUTH_URL!;
+    const params = window.location.search;
+    window.location.href = `${hostUrl}/api/auth/oauth2/authorize${params}`;
   }
 
   // Preserve OAuth query params when navigating between sign-in and sign-up
   const queryString =
-    typeof window !== "undefined" ? window.location.search : ""
+    typeof window !== "undefined" ? window.location.search : "";
 
   return (
     <Card className="mx-auto w-full max-w-sm">
@@ -185,8 +186,8 @@ function Signup() {
                         <Checkbox
                           id="rememberme"
                           defaultChecked={field.value}
-                          onCheckedChange={checked => {
-                            field.onChange(checked)
+                          onCheckedChange={(checked) => {
+                            field.onChange(checked);
                           }}
                         />
                         <FieldLabel
@@ -217,7 +218,7 @@ function Signup() {
                     href="/auth/magic-link"
                     className={cn(
                       buttonVariants({ variant: "secondary" }),
-                      "w-full"
+                      "w-full",
                     )}
                   >
                     <Mail /> Sign in with Magic Link
@@ -253,7 +254,7 @@ function Signup() {
         </Link>
       </CardFooter>
     </Card>
-  )
+  );
 }
 
-export default Signup
+export default Signup;

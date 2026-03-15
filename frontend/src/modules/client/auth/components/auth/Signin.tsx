@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import {
   Card,
@@ -6,104 +6,101 @@ import {
   CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle
-} from "@/components/ui/card"
-import { Controller, useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
+  CardTitle,
+} from "@/components/ui/card";
+import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import {
   SigninFormSchema,
-  TSigninFormSchema
-} from "@/modules/entities/schemas/auth"
+  TSigninFormSchema,
+} from "@/modules/entities/schemas/auth";
 import {
   Field,
   FieldError,
   FieldGroup,
-  FieldLabel
-} from "@/components/ui/field"
-import { Form } from "@/components/ui/form"
-import { Input } from "@/components/ui/input"
-import { useState } from "react"
+  FieldLabel,
+} from "@/components/ui/field";
+import { Form } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { useState } from "react";
 import {
   InputGroup,
   InputGroupAddon,
-  InputGroupInput
-} from "@/components/ui/input-group"
-import { Eye, EyeOff, Key, Loader2, Mail } from "lucide-react"
-import { Button, buttonVariants } from "@/components/ui/button"
-import { useServerAction } from "zsa-react"
-import { signinAction } from "@/modules/server/presentation/actions/auth"
-import { toast } from "sonner"
-import { handleZSAError } from "@/modules/client/shared/error/handleZSAError"
-import Link from "next/link"
-import OauthButton from "./OauthButton"
-import AuthSeparator from "./AuthSeparator"
-import { Checkbox } from "@/components/ui/checkbox"
-import { cn } from "@/lib/utils"
-import { authClient } from "../../auth-client"
+  InputGroupInput,
+} from "@/components/ui/input-group";
+import { Eye, EyeOff, Key, Loader2, Mail } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { useServerAction } from "zsa-react";
+import { signinAction } from "@/modules/server/presentation/actions/auth";
+import { toast } from "sonner";
+import { handleZSAError } from "@/modules/client/shared/error/handleZSAError";
+import Link from "next/link";
+import OauthButton from "./OauthButton";
+import AuthSeparator from "./AuthSeparator";
+import { Checkbox } from "@/components/ui/checkbox";
+import { cn } from "@/lib/utils";
+import { authClient } from "../../auth-client";
 
 function Signin() {
-  const [isPasswordVisible, setIsPasswordVisible] = useState(false)
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
   const form = useForm<TSigninFormSchema>({
     resolver: zodResolver(SigninFormSchema),
     defaultValues: {
       email: "",
       password: "",
-      rememberMe: true
-    }
-  })
-  const { isSubmitting } = form.formState
+      rememberMe: true,
+    },
+  });
+  const { isSubmitting } = form.formState;
 
   const { execute } = useServerAction(signinAction, {
     onSuccess: () => {
-      toast.success("Signup successful")
+      toast.success("Signup successful");
     },
     onError: ({ err }) => {
       handleZSAError<TSigninFormSchema>({
         err,
         form,
-        fallbackMessage: "Signup failed"
-      })
-    }
-  })
+        fallbackMessage: "Signup failed",
+      });
+    },
+  });
 
   function handlePasswordVisibility() {
-    setIsPasswordVisible(prev => !prev)
+    setIsPasswordVisible((prev) => !prev);
   }
 
   async function handleSignin(values: TSigninFormSchema) {
     const hostUrl = process.env.NEXT_PUBLIC_BETTER_AUTH_URL!;
     const res = await fetch(`${hostUrl}/api/auth/sign-in/email`, {
-    method: "POST",
-    credentials: "include",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      email: values.email,
-      password: values.password,
-      rememberMe: values.rememberMe
-    })
-  })
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email: values.email,
+        password: values.password,
+        rememberMe: values.rememberMe,
+      }),
+    });
 
-  const data = await res.json()
+    const data = await res.json();
 
-  console.log(data);
+    if (!res.ok) {
+      toast.error(data.message ?? "Sign in failed");
+      return;
+    }
 
-  if (!res.ok) {
-    toast.error(data.message ?? "Sign in failed")
-    return
-  }
-
-  // redirect browser after successful login
-  const params = window.location.search
-  // window.location.href = `/auth/consent${params}`
-  window.location.href =
-  `${hostUrl}/api/auth/oauth2/authorize${params}`
+    // redirect browser after successful login
+    const params = window.location.search;
+    window.location.href = `${hostUrl}/api/auth/oauth2/authorize${params}`;
   }
 
   // Preserve OAuth query params when navigating between sign-in and sign-up
-  const queryString = typeof window !== "undefined" ? window.location.search : ""
+  const queryString =
+    typeof window !== "undefined" ? window.location.search : "";
 
   return (
     <Card className="mx-auto w-full max-w-sm">
@@ -189,8 +186,8 @@ function Signin() {
                           <Checkbox
                             id="rememberme"
                             defaultChecked={field.value}
-                            onCheckedChange={checked => {
-                              field.onChange(checked)
+                            onCheckedChange={(checked) => {
+                              field.onChange(checked);
                             }}
                           />
                           <FieldLabel
@@ -225,7 +222,7 @@ function Signin() {
                   href="/auth/magic-link"
                   className={cn(
                     buttonVariants({ variant: "secondary" }),
-                    "w-full"
+                    "w-full",
                   )}
                 >
                   <Mail /> Sign in with Magic Link
@@ -265,7 +262,7 @@ function Signin() {
         </Link>
       </CardFooter>
     </Card>
-  )
+  );
 }
 
-export default Signin
+export default Signin;

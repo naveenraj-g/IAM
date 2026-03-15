@@ -12,7 +12,8 @@
     "db:studio": "npx prisma studio --schema ./src/modules/server/prisma/schema/schema.prisma",
     "auth:generate": "npx @better-auth/cli generate --config ./src/modules/server/betterauth/auth.ts --output ./src/modules/server/prisma/schema/schema.prisma",
     "deps": "npx madge src/modules --circular --extensions ts",
-    "deps:graph": "madge src/modules --image deps.svg --extensions ts,tsx"
+    "deps:graph": "madge src/modules --image deps.svg --extensions ts,tsx",
+    "spec:generate": "npx @hey-api/openapi-ts -i ./auth-schema.json -o src/modules/shared/auth/generated"
   },
   "dependencies": {
     "@better-auth/oauth-provider": "^1.5.5",
@@ -45,6 +46,7 @@
     "@radix-ui/react-toggle": "^1.1.10",
     "@radix-ui/react-toggle-group": "^1.1.11",
     "@radix-ui/react-tooltip": "^1.2.8",
+    "@tanstack/react-table": "^8.21.3",
     "axios": "^1.13.2",
     "better-auth": "^1.5.4",
     "class-variance-authority": "^0.7.1",
@@ -55,6 +57,7 @@
     "input-otp": "^1.4.2",
     "inversify": "^7.10.8",
     "lucide-react": "^0.562.0",
+    "moment-timezone": "^0.6.0",
     "next": "16.1.1",
     "next-themes": "^0.4.6",
     "nodemailer": "^7.0.12",
@@ -71,9 +74,11 @@
     "vaul": "^1.1.2",
     "zod": "^3.25.76",
     "zsa": "^0.6.0",
-    "zsa-react": "^0.2.3"
+    "zsa-react": "^0.2.3",
+    "zustand": "^5.0.11"
   },
   "devDependencies": {
+    "@hey-api/openapi-ts": "^0.94.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/nodemailer": "^7.0.5",

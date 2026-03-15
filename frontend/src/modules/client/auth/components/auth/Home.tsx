@@ -1,23 +1,23 @@
-"use client"
+"use client";
 
-import { signoutAction } from "@/modules/server/presentation/actions/auth"
-import { useServerAction } from "zsa-react"
-import { TSession } from "../../types/auth-types"
-import { Button } from "@/components/ui/button"
-import Link from "next/link"
-import { authClient } from "../../auth-client"
-import { toast } from "sonner"
+import { signoutAction } from "@/modules/server/presentation/actions/auth";
+import { useServerAction } from "zsa-react";
+import { TSession } from "../../types/auth-types";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { authClient } from "../../auth-client";
+import { toast } from "sonner";
 
 function Home({ session }: { session: TSession | null }) {
   const { execute: executeSignoutAction, isPending: isSignoutActionPending } =
-    useServerAction(signoutAction)
+    useServerAction(signoutAction);
 
   async function handleSignout() {
     // await executeSignoutAction({});
-    const { error } = await authClient.signOut()
+    const { error } = await authClient.signOut();
 
     if (error) {
-      toast.error(error.message)
+      toast.error(error.message);
     }
   }
 
@@ -28,21 +28,21 @@ function Home({ session }: { session: TSession | null }) {
       grant_types: ["authorization_code", "refresh_token"],
       token_endpoint_auth_method: "client_secret_post",
       scope: "openid profile email offline_access",
-    })
-    console.log(data)
+    });
+    console.log(data);
     if (error) {
-      toast.error(error.message)
+      toast.error(error.message);
     }
   }
 
   /*
   {
-    "client_id": "FhKfGMeYPOgwxyKKtQYzxHfGvvzXtMoH",
-    "client_secret": "oFbWpmvzlIjPJRhjoeavilDsPlfvcBsw",
+    "client_id": "UvHiivVCMhllmPjIKOdnQAEXjlkRmiYw",
+    "client_secret": "SvvGprbNicXbYjQAUwcRQeKKNUycuvjR",
     "client_secret_expires_at": 0,
     "scope": "openid profile email offline_access",
-    "user_id": "JcZWUeEz1heICQS3ULH3uOtLGyi6g0hS",
-    "client_id_issued_at": 1773398155,
+    "user_id": "OOmJmoyqIS06rdTYKC9kCJGVFf4DMQgK",
+    "client_id_issued_at": 1773490039,
     "client_name": "test",
     "contacts": [],
     "redirect_uris": [
@@ -89,7 +89,7 @@ function Home({ session }: { session: TSession | null }) {
         </Button>
       </div>
     </div>
-  )
+  );
 }
 
-export default Home
+export default Home;

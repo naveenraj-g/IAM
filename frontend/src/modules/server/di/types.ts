@@ -1,4 +1,5 @@
-import { IAuthService } from "../core/auth/domain/interfaces/auth.service.interface";
+import { IAuthService } from "../core/admin/domain/interfaces/auth.service.interface";
+import { IOAuthClientService } from "../core/admin/domain/interfaces/oauthclient.service.interface";
 import { IEmailService } from "../core/common/email/domain/interfaces/email.service.interface";
 
 export const DI_SYMBOLS = {
@@ -7,6 +8,7 @@ export const DI_SYMBOLS = {
   // Services
   IAuthService: Symbol.for("IAuthService"),
   IEmailService: Symbol.for("IEmailService"),
+  IOAuthClientService: Symbol.for("IOAuthClientService"),
 };
 
 export interface DI_RETURN_TYPES {
@@ -15,4 +17,5 @@ export interface DI_RETURN_TYPES {
   // Services
   IAuthService: IAuthService;
   IEmailService: IEmailService;
+  IOAuthClientService: IOAuthClientService;
 }

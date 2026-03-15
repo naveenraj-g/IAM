@@ -22,7 +22,6 @@ export function mapErrorToZSA(error: unknown): never {
   if (isNextJsControlError(error)) {
     throw error;
   }
-  console.log(error);
 
   /**
    * IMPORTANT:
@@ -67,7 +66,7 @@ export function mapErrorToZSA(error: unknown): never {
     // Log here if needed
     throw new ZSAError(
       "OUTPUT_PARSE_ERROR",
-      "Something went wrong. Please try again later."
+      "Something went wrong. Please try again later.",
     );
   }
 
